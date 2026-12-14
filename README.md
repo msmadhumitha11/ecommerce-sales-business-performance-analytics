@@ -105,7 +105,7 @@ Developed a five-page interactive dashboard featuring KPIs, charts, and interact
 
 #### 7.3 Customer & Reviews
 
-![Customer Reviews](PowerBI/Dashboard%20Screenshots/Review.png)
+![Customer Reviews](PowerBI/Dashboard%20Screenshots/03_Customer_Review.png)
 
 #### 7.4 Delivery & Logistics
 
