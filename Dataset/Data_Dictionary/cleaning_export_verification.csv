@@ -1,0 +1,9 @@
+Dataset,File_Exists,Exported_Rows,Exported_Columns,File_Size_MB
+orders,True,99441,8,15.84
+customers,True,99441,5,8.26
+order_items,True,112650,7,14.33
+payments,True,103886,5,5.47
+reviews,True,99224,7,13.39
+products,True,32951,9,2.7
+sellers,True,3095,4,0.16
+category_translation,True,71,2,0.0

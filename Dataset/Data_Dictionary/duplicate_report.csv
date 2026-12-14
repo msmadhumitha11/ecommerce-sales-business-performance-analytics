@@ -1,0 +1,9 @@
+Dataset,Total_Rows,Duplicate_Rows
+orders,99441,0
+customers,99441,0
+order_items,112650,0
+payments,103886,0
+reviews,99224,0
+products,32951,0
+sellers,3095,0
+category_translation,71,0

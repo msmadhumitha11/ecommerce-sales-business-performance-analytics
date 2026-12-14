@@ -1,0 +1,124 @@
+table reviews_cleaned
+	lineageTag: f2e1a48f-e315-43ab-aa0f-53c6b0043ea2
+
+	measure 'Average Review Score' = ```
+			
+			AVERAGE(reviews_cleaned[review_score])
+			
+			```
+		lineageTag: dcd6b3a3-ac70-4937-9e21-e75c235a6189
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Reviews' = ```
+			
+			COUNT(reviews_cleaned[review_score])
+			
+			```
+		formatString: 0
+		lineageTag: 11e0a4a7-9214-4ab7-8e2a-5d0c276d5cfa
+
+	measure 'High Review Count' = ```
+			
+			CALCULATE(
+			    [Total Reviews],
+			    reviews_cleaned[review_score] >= 4
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 0207dc2c-7b0e-4a33-85b5-d5f6e02800f6
+
+	measure 'High Review %' = ```
+			
+			DIVIDE(
+			    [High Review Count],
+			    [Total Reviews]
+			)
+			
+			```
+		lineageTag: 1ccec057-a67d-40c3-b183-3221414353f5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column review_id
+		dataType: string
+		lineageTag: f9f5a90d-695a-4f87-8da1-6b571ec8455b
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 2c994b59-6939-484a-bd3e-4954541bb87f
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 99b93648-551c-4dd0-8382-d2308351fba0
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_title
+		dataType: string
+		lineageTag: bcb9d874-7764-4427-8bd4-65e80a53b6d5
+		summarizeBy: none
+		sourceColumn: review_comment_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_message
+		dataType: string
+		lineageTag: b53d1951-2e68-4f76-be41-ed0caf84e5a9
+		summarizeBy: none
+		sourceColumn: review_comment_message
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_creation_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c7cb0506-4853-4830-9118-4fd963132057
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+		variation Variation
+			isDefault
+			relationship: 5e9ffe84-778d-425f-80b3-2ba0536acb9a
+			defaultHierarchy: LocalDateTable_b27b501f-032b-491b-b8ae-e868980ce875.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_answer_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2c673675-35df-4763-b421-25c6edd84118
+		summarizeBy: none
+		sourceColumn: review_answer_timestamp
+
+		variation Variation
+			isDefault
+			relationship: ea11c4bc-b92b-47d7-8abd-cda614f32457
+			defaultHierarchy: LocalDateTable_7974d233-cd46-49cd-bf3b-6dc6339c4acb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition reviews_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\User\Documents\Ecommerce-Sales-Profitability-Analysis\Dataset\Cleaned\reviews_cleaned.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"review_id", type text}, {"order_id", type text}, {"review_score", Int64.Type}, {"review_comment_title", type text}, {"review_comment_message", type text}, {"review_creation_date", type datetime}, {"review_answer_timestamp", type datetime}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,222 @@
+table orders_cleaned
+	lineageTag: 3d4f4df9-fcba-449e-b963-7f6f43dc176d
+
+	measure 'Total Orders' = ```
+			
+			DISTINCTCOUNT(orders_cleaned[order_id])
+			  
+			```
+		formatString: 0
+		lineageTag: dff30ea4-8a9d-4479-91b4-36c390ad4772
+
+	measure 'Average Delivery Days' = ```
+			
+			AVERAGEX(
+			    FILTER(
+			        orders_cleaned,
+			        NOT ISBLANK(orders_cleaned[order_delivered_customer_date])
+			    ),
+			    DATEDIFF(
+			        orders_cleaned[order_purchase_timestamp],
+			        orders_cleaned[order_delivered_customer_date],
+			        DAY
+			    )
+			)
+			
+			```
+		lineageTag: 936b2f30-3744-4920-81ce-31f4b0b10b40
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On Time Orders' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(orders_cleaned[order_id]),
+			    FILTER(
+			        orders_cleaned,
+			        NOT ISBLANK(orders_cleaned[order_delivered_customer_date]) &&
+			        NOT ISBLANK(orders_cleaned[order_estimated_delivery_date]) &&
+			        orders_cleaned[order_delivered_customer_date]
+			            <= orders_cleaned[order_estimated_delivery_date]
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: e62baeed-fc39-4e17-9bd9-5732c2853d57
+
+	measure 'On Time Delivery %' = ```
+			
+			DIVIDE(
+			    [On Time Orders],
+			    CALCULATE(
+			        DISTINCTCOUNT(orders_cleaned[order_id]),
+			        FILTER(
+			            orders_cleaned,
+			            NOT ISBLANK(orders_cleaned[order_delivered_customer_date]) &&
+			            NOT ISBLANK(orders_cleaned[order_estimated_delivery_date])
+			        )
+			    )
+			)
+			
+			```
+		lineageTag: 82100b09-66af-4e18-8460-dc9095d3c086
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Orders' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(orders_cleaned[order_id]),
+			    FILTER(
+			        orders_cleaned,
+			        NOT ISBLANK(orders_cleaned[order_delivered_customer_date]) &&
+			        NOT ISBLANK(orders_cleaned[order_estimated_delivery_date]) &&
+			        orders_cleaned[order_delivered_customer_date] >
+			        orders_cleaned[order_estimated_delivery_date]
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: b45030b9-6f2f-4ec5-a4b6-9de33cf3d0b7
+
+	measure 'Late Delivery %' = ```
+			
+			DIVIDE(
+			    [Late Orders],
+			    [On Time Orders] + [Late Orders]
+			)
+			
+			```
+		lineageTag: 169ccd8a-cfb9-44fb-b33d-6781cbe3c237
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_id
+		dataType: string
+		lineageTag: 1d03da59-fc26-4179-ae1e-0ce760a8638e
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: fc23a9c2-2609-4a07-a5cd-997ebd04f1ac
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 49844455-6f23-43b8-ba20-1cc2990aecf8
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9ff76d08-8931-4196-8cb8-31b10c61445c
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 795ee6ac-b347-460c-a5f0-b26baed3c689
+			defaultHierarchy: LocalDateTable_f0a73dcf-6554-4ff3-83c9-409a6c52f168.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1e28d031-a3e9-43a7-853f-639dff2692e3
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: 99056d75-60dc-4a00-92ae-d2b3349258e6
+			defaultHierarchy: LocalDateTable_db23083b-fe0f-4baa-acc0-cdbadae96f8a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: deea5d3f-c0f4-45ae-916b-e4639aacebbb
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: e95b7b66-cdbb-42a8-bd86-61f4bb6685a4
+			defaultHierarchy: LocalDateTable_bc1c97fe-cde9-41c5-a2b0-3664922b03d5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 23ea0603-240e-479a-8c35-6ad701c28610
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 2a46b440-3677-468c-a4e7-38b389ac8dfc
+			defaultHierarchy: LocalDateTable_5d661406-d2a5-4ec1-bab0-f587bd0c467a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 467b8eba-8d17-4178-910e-239ca3eab6c7
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: f1365d82-e8f2-415f-883f-1853790c5c1a
+			defaultHierarchy: LocalDateTable_f1c8cee4-4f8b-4328-8173-b52945f62712.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Purchase Date' = ```
+			
+			DATE(
+			    YEAR(orders_cleaned[order_purchase_timestamp]),
+			    MONTH(orders_cleaned[order_purchase_timestamp]),
+			    DAY(orders_cleaned[order_purchase_timestamp])
+			)
+			
+			```
+		formatString: Long Date
+		lineageTag: ce651940-4764-419f-9153-e902dd4ab586
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition orders_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\User\Documents\Ecommerce-Sales-Profitability-Analysis\Dataset\Cleaned\orders_cleaned.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type datetime}, {"order_approved_at", type datetime}, {"order_delivered_carrier_date", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

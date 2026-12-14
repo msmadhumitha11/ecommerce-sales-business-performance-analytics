@@ -1,0 +1,36 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["category_translation_cleaned","customers_cleaned","order_items_cleaned","orders_cleaned","payments_cleaned","products_cleaned","reviews_cleaned","sellers_cleaned"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table category_translation_cleaned
+ref table customers_cleaned
+ref table order_items_cleaned
+ref table DateTableTemplate_283fbeff-b585-4ec1-918b-fec19572f479
+ref table LocalDateTable_d6230669-f5ab-4cb1-8e5d-a61c9b1fa256
+ref table orders_cleaned
+ref table LocalDateTable_f0a73dcf-6554-4ff3-83c9-409a6c52f168
+ref table LocalDateTable_db23083b-fe0f-4baa-acc0-cdbadae96f8a
+ref table LocalDateTable_bc1c97fe-cde9-41c5-a2b0-3664922b03d5
+ref table LocalDateTable_5d661406-d2a5-4ec1-bab0-f587bd0c467a
+ref table LocalDateTable_f1c8cee4-4f8b-4328-8173-b52945f62712
+ref table payments_cleaned
+ref table products_cleaned
+ref table reviews_cleaned
+ref table LocalDateTable_b27b501f-032b-491b-b8ae-e868980ce875
+ref table LocalDateTable_7974d233-cd46-49cd-bf3b-6dc6339c4acb
+ref table sellers_cleaned
+ref table DateTable
+
+ref cultureInfo en-US
+

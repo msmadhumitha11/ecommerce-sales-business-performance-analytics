@@ -1,0 +1,68 @@
+table DateTable
+	lineageTag: 0def8d26-28a9-43a5-9021-5703f872e1ec
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Long Date
+		lineageTag: d798d606-87ce-4336-917b-11d9394f7e17
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 959f99c0-dc07-462e-85c5-6082f893d0d6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 2b274ee4-da3d-44ea-8135-1bb6e68dd6da
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: cd700dcc-de49-4ff8-864a-7dcc988f07bf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 482325c9-18f3-4a5e-b997-6606db0fda98
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS(
+				    CALENDAR(
+				        MIN(orders_cleaned[Purchase Date]),
+				        MAX(orders_cleaned[Purchase Date])
+				    ),
+				    "Year", YEAR([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month", FORMAT([Date], "MMM"),
+				    "Quarter", "Q" & FORMAT([Date], "Q")
+				)
+				
+				```
+
+	annotation PBI_Id = a1c043a131a14d3fb3f3684c165abb6d
+

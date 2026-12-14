@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "category_translation_cleaned",
+          "nodeLineageTag": "55ccccbd-2278-41ab-9a5b-9992e887728c",
+          "size": {
+            "height": 145,
+            "width": 186
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 264,
+            "y": 0
+          },
+          "nodeIndex": "customers_cleaned",
+          "nodeLineageTag": "468a4794-b933-42a4-b073-6c81b60cd06f",
+          "size": {
+            "height": 145,
+            "width": 176
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 500,
+            "y": 0
+          },
+          "nodeIndex": "order_items_cleaned",
+          "nodeLineageTag": "28bd9563-fc07-4fda-b202-7fd30db5d293",
+          "size": {
+            "height": 145,
+            "width": 184
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 170
+          },
+          "nodeIndex": "orders_cleaned",
+          "nodeLineageTag": "3d4f4df9-fcba-449e-b963-7f6f43dc176d",
+          "size": {
+            "height": 272,
+            "width": 207
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 789,
+            "y": 0
+          },
+          "nodeIndex": "payments_cleaned",
+          "nodeLineageTag": "4e820737-18a2-464d-8b62-48813e2476dc",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 678,
+            "y": 231
+          },
+          "nodeIndex": "products_cleaned",
+          "nodeLineageTag": "6b8924b0-2659-4720-bc32-2bda8bb93409",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 931,
+            "y": 213
+          },
+          "nodeIndex": "reviews_cleaned",
+          "nodeLineageTag": "f2e1a48f-e315-43ab-aa0f-53c6b0043ea2",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 272,
+            "y": 284
+          },
+          "nodeIndex": "sellers_cleaned",
+          "nodeLineageTag": "a8b24929-5f35-447b-b05f-d9ddfe06b9ea",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1100,
+            "y": 0
+          },
+          "nodeIndex": "DateTable",
+          "nodeLineageTag": "0def8d26-28a9-43a5-9021-5703f872e1ec",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 9
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

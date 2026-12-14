@@ -1,0 +1,8 @@
+Dataset,Column,Missing_Values,Unique_Values,Repeated_Values
+orders,order_id,0,99441,0
+customers,customer_id,0,99441,0
+customers,customer_unique_id,0,96096,3345
+products,product_id,0,32951,0
+sellers,seller_id,0,3095,0
+order_items,order_id,0,98666,13984
+order_items,order_item_id,0,21,112629

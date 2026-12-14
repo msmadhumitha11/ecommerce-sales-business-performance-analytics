@@ -1,0 +1,15 @@
+Dataset,Column,Missing_Or_Invalid,Negative_Values
+order_items,order_item_id,0,0
+order_items,price,0,0
+order_items,freight_value,0,0
+payments,payment_sequential,0,0
+payments,payment_installments,0,0
+payments,payment_value,0,0
+reviews,review_score,0,0
+products,product_name_lenght,610,0
+products,product_description_lenght,610,0
+products,product_photos_qty,610,0
+products,product_weight_g,2,0
+products,product_length_cm,2,0
+products,product_height_cm,2,0
+products,product_width_cm,2,0

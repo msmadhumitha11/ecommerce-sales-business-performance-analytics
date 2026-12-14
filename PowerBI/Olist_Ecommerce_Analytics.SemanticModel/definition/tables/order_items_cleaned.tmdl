@@ -1,0 +1,117 @@
+table order_items_cleaned
+	lineageTag: 28bd9563-fc07-4fda-b202-7fd30db5d293
+
+	measure 'Total Revenue' = ```
+			
+			SUM(order_items_cleaned[price])
+			
+			```
+		lineageTag: 3a6c5719-066a-4ed3-a2ca-f743125c06d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Freight' = ```
+			
+			SUM(order_items_cleaned[freight_value])
+			  
+			```
+		lineageTag: ae35f0ff-7e39-4ccc-838d-10c294ad76e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Order Value' = ```
+			
+			DIVIDE([Total Revenue], [Total Orders])
+			  
+			```
+		lineageTag: 665e0764-3fb2-4e88-a28c-e1bd9a66c4ae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Items Sold' = ```
+			
+			COUNTROWS(order_items_cleaned)
+			  
+			```
+		formatString: 0
+		lineageTag: 876356b5-d979-498f-866c-56eed6b3668b
+
+	column order_id
+		dataType: string
+		lineageTag: a8d5afaf-dab2-4c45-a423-bf752243675c
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a4fc695-323f-4e8a-8d33-e717276a5298
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 060f3fe2-bdc3-495f-86d8-6145407827ed
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: fa6806d2-993c-4ed2-8579-a16f1d8f663f
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 19b02ad6-e231-44f3-b25c-2157df945899
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		variation Variation
+			isDefault
+			relationship: 39398265-f6e2-4e1a-bc93-8369ade1a54f
+			defaultHierarchy: LocalDateTable_d6230669-f5ab-4cb1-8e5d-a61c9b1fa256.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: cbcd45ac-d7c4-42cb-b18b-eb4a31bb992a
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: e2954159-9bb2-44b6-bb68-036a887b0021
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition order_items_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\User\Documents\Ecommerce-Sales-Profitability-Analysis\Dataset\Cleaned\order_items_cleaned.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"order_item_id", Int64.Type}, {"product_id", type text}, {"seller_id", type text}, {"shipping_limit_date", type datetime}, {"price", type number}, {"freight_value", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

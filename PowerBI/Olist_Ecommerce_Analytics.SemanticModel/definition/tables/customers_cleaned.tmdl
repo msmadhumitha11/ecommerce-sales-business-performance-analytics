@@ -1,0 +1,64 @@
+table customers_cleaned
+	lineageTag: 468a4794-b933-42a4-b073-6c81b60cd06f
+
+	measure 'Total Customers' = ```
+			
+			DISTINCTCOUNT(customers_cleaned[customer_unique_id])
+			  
+			```
+		formatString: 0
+		lineageTag: 69c7ed30-07d3-4fd3-b7c0-e76fc2e5e7cb
+
+	column customer_id
+		dataType: string
+		lineageTag: a70573b1-770c-48e3-a79e-85dcf8af0906
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 14bb8916-cb3f-4c42-a479-31075ac3a07b
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: int64
+		formatString: 0
+		lineageTag: 31641773-44d8-4964-a371-c589371eb131
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: b56e4b60-8055-40ca-8e74-06ade2d0c375
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 07db1250-121d-41ce-a15b-3a25452d8c55
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customers_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\User\Documents\Ecommerce-Sales-Profitability-Analysis\Dataset\Cleaned\customers_cleaned.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", type text}, {"customer_unique_id", type text}, {"customer_zip_code_prefix", Int64.Type}, {"customer_city", type text}, {"customer_state", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

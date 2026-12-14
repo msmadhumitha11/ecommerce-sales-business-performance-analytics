@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Olist_Ecommerce_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "934ca4cd-91ec-4705-8615-ee080941ec15"
+  }
+}

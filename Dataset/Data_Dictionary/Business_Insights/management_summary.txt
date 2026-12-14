@@ -1,0 +1,28 @@
+
+E-COMMERCE SALES, CUSTOMER AND DELIVERY ANALYTICS
+BUSINESS INSIGHTS SUMMARY
+
+1. SALES PERFORMANCE
+Highest revenue month: 2017-11
+
+2. ORDER PERFORMANCE
+Highest order volume month: 2017-11
+
+3. PRODUCT PERFORMANCE
+Top revenue category: health_beauty
+
+4. CUSTOMER BEHAVIOUR
+Repeat customer percentage: 3.12%
+
+5. DELIVERY PERFORMANCE
+Late delivery percentage: 8.11%
+
+6. CUSTOMER SATISFACTION
+Average review score: 4.09 / 5
+
+7. LOW CUSTOMER RATINGS
+1-star and 2-star review percentage: 14.69%
+
+Note:
+Revenue represents product item prices, not business profit.
+Recommendations are based on the available historical dataset.
